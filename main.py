@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request, Response
+pythonfrom fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 import httpx
 import os
@@ -40,8 +40,6 @@ async def proxy_messages(request: Request):
             },
         )
 
-    # On préserve le Content-Type retourné par Anthropic
-    # (application/json pour stream=false, text/event-stream pour stream=true)
     media_type = resp.headers.get("content-type", "application/json")
 
     return Response(
@@ -49,3 +47,17 @@ async def proxy_messages(request: Request):
         status_code=resp.status_code,
         media_type=media_type,
     )
+
+En bas de la page, dans "Commit changes" :
+
+Message : fix: preserve upstream content-type
+Clique sur Commit changes (bouton vert)
+
+
+
+Render détectera le push automatiquement et va redéployer (compte 1-2 min, tu peux suivre sur https://dashboard.render.com). Ensuite retente le POC, les réponses de LIXIA devraient réapparaître.
+Et pour le mauvais push précédent (le main.py déposé dans le repo POC lixia), pense à le nettoyer :
+powershellcd "C:\Users\jnguignard\OneDrive - CIMUT...\lixia"
+C:\Users\jnguignard\git-portable\bin\git.exe rm main.py
+C:\Users\jnguignard\git-portable\bin\git.exe commit -m "revert: main.py était pour lixia-proxy"
+C:\Users\jnguignard\git-portable\bin\git.exe pushCette conversation contient 90 images sur 100 (pages PDF incluses). Envisagez de démarrer une nouvelle c
